@@ -29,7 +29,7 @@ const ProtectedRoute = ({ children }) => {
 const RedirectAuthUser = ({ children }) => {
   const { isAuthenticated, user, isCheckingAuth } = useAuthStore();
 
-  if (isAuthenticated && user.isVerified) {
+  if (isAuthenticated && user?.isVerified) {
     return <Navigate to={'/dashboard'} replace />
   }
 
@@ -39,8 +39,6 @@ const RedirectAuthUser = ({ children }) => {
 const App = () => {
 
   const { user, isAuthenticated, isCheckingAuth, checkAuth } = useAuthStore();
-
-  console.log("app", { user, isAuthenticated })
 
 
   useEffect(() => {
@@ -107,7 +105,11 @@ const App = () => {
              <Dashboard/>
            </ProtectedRoute>
         } />
-        <Route path='/forgot-password' element={<ForgotPassword />} />
+        <Route path='/forgot-password' element={
+          <RedirectAuthUser>
+            <ForgotPassword/>
+          </RedirectAuthUser>
+        } />
         <Route path='/forgot-password/:token' element={<ResetPassword />} />
         <Route path='/verify-email' element={
           <RedirectAuthUser>

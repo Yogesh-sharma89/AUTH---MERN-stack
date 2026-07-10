@@ -34,7 +34,7 @@ const Dashboard = () => {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9 }}
-      className='max-w-lg mx-auto p-6 bg-gray-900 opacity-50 backdrop-blur-lg rounded-xl border border-gray-600 shadow-xl'
+      className='max-md:max-w-md lg:w-md xl:w-lg mx-auto p-6 bg-gray-900 opacity-50 backdrop-blur-lg rounded-xl border border-gray-600 shadow-xl'
     >
 
       <h2 className='text-3xl font-medium text-center mb-6  bg-linear-to-r text-transparent bg-clip-text from-green-400 to-emerald-600'>

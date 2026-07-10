@@ -72,6 +72,7 @@ export const Singup = async (req, res) => {
 };
 
 export const Login = async (req, res) => {
+    
     try {
         const { email, password } = req.body;
 
@@ -104,9 +105,13 @@ export const Login = async (req, res) => {
         existingUser.lastLoginAt = Date.now();
         await existingUser.save();
 
+        const {password2,...user} = existingUser.toObject();
+
+
         return res.status(200).json({
             message: "Logged in successfully",
-            success: true
+            success: true,
+            user
         })
 
     } catch (err) {
@@ -272,6 +277,7 @@ export const ResetPassword = async (req, res) => {
 
 export const checkAuth = async(req,res)=>{
     const userId = req.userId;
+    console.log("userId",userId)
 
     try{
 
