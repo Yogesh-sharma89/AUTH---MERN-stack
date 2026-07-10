@@ -27,7 +27,7 @@ app.use(cookieParser());
 
 app.use("/api/auth",authRouter);
 
-app.get("/", (req, res) => {
+app.get("/api/health", (req, res) => {
   res.json({ message: "Server is up ad running ", success: true });
 });
 
@@ -35,7 +35,7 @@ app.get("/", (req, res) => {
 if(process.env.NODE_ENV==='production'){
   app.use(express.static(path.join(__dirname,"../frontend/dist")));
 
-  app.get("/*splat",(req,res)=>{
+  app.get("/{*splat}",(req,res)=>{
     res.sendFile(path.resolve(__dirname,"../frontend/dist/index.html"))
   })
 }
